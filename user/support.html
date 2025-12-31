@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AquaPure Support Center - Get help and assistance">
+    <title>Support - AquaPure</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>💧 AquaPure</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="reservation.html">Make Reservation</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="support.html" class="active">Support</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Support Hero -->
+    <section style="background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%); padding: 4rem 0; color: white; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">How Can We Help You?</h1>
+            <p style="font-size: 1.1rem; opacity: 0.95; margin-bottom: 2rem;">Find answers to common questions or get in touch with our support team</p>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <input 
+                    type="text" 
+                    id="searchBox" 
+                    placeholder="Search for help..." 
+                    style="width: 100%; padding: 1rem 1.5rem; border-radius: 50px; border: none; font-size: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Help -->
+    <section style="padding: 3rem 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-dark);">Quick Help</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📞</div>
+                    <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Call Us</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">Speak directly with our team</p>
+                    <p style="font-weight: 700; color: var(--text-dark);">+63 912 345 6789</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">✉️</div>
+                    <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Email Support</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">Get help via email</p>
+                    <p style="font-weight: 700; color: var(--text-dark);">support@aquapure.com</p>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                    <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Live Chat</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">Chat with us now</p>
+                    <button class="btn btn-primary" onclick="openLiveChat()">Start Chat</button>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⏰</div>
+                    <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Business Hours</h3>
+                    <p style="color: var(--text-light); margin-bottom: 1rem;">We're here for you</p>
+                    <p style="font-weight: 700; color: var(--text-dark);">Mon-Sat: 7AM-8PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 3rem 0; background: #F8FAFC;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-dark);">Frequently Asked Questions</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <!-- FAQ Item -->
+                <div class="faq-item" style="background: white; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFAQ(this)">
+                        <span>How do I make a reservation?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                        <p style="padding: 0 1.5rem 1.5rem; color: var(--text-light); line-height: 1.8;">
+                            You can make a reservation by clicking the "Reserve" button in the navigation menu or the "Make a Reservation" button on the homepage. Fill out the reservation form with your details, select your preferred service type, date, and time, then submit the form.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="background: white; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFAQ(this)">
+                        <span>What are your delivery charges?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                        <p style="padding: 0 1.5rem 1.5rem; color: var(--text-light); line-height: 1.8;">
+                            Our standard home delivery fee is ₱50. For express same-day delivery, the fee is ₱100. Walk-in refilling services have no delivery charge. Subscription plan members enjoy discounted or free delivery depending on their plan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="background: white; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFAQ(this)">
+                        <span>Can I cancel or modify my reservation?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                        <p style="padding: 0 1.5rem 1.5rem; color: var(--text-light); line-height: 1.8;">
+                            Yes, you can cancel or modify your reservation up to 2 hours before your scheduled time. Simply log in to your account, go to "My Reservations," and select the reservation you want to change. Cancellations made less than 2 hours before the scheduled time may incur a cancellation fee.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="background: white; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFAQ(this)">
+                        <span>What payment methods do you accept?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                        <p style="padding: 0 1.5rem 1.5rem; color: var(--text-light); line-height: 1.8;">
+                            We accept cash on delivery, GCash, PayMaya, bank transfers, and major credit/debit cards. Payment can be made during order placement or upon delivery, depending on your chosen method.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="background: white; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFAQ(this)">
+                        <span>Is your water safe to drink?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                        <p style="padding: 0 1.5rem 1.5rem; color: var(--text-light); line-height: 1.8;">
+                            Absolutely! Our water undergoes a multi-stage purification process including sediment filtration, activated carbon filtration, reverse osmosis, and UV sterilization. We maintain 99.9% purity and are FDA approved. Our water quality is tested regularly to ensure it meets the highest safety standards.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item" style="background: white; margin-bottom: 1rem; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <button class="faq-question" style="width: 100%; text-align: left; padding: 1.5rem; background: white; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFAQ(this)">
+                        <span>Do you offer subscription plans?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease;">
+                        <p style="padding: 0 1.5rem 1.5rem; color: var(--text-light); line-height: 1.8;">
+                            Yes! We offer weekly and monthly subscription plans starting at ₱400/month. Subscribers enjoy discounted rates, priority service, and free or reduced delivery fees. Contact us or visit our services page for more details on available plans.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h2 style="margin-bottom: 1rem; color: var(--primary-dark);">Still Need Help?</h2>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Send us a message and we'll get back to you as soon as possible</p>
+                <a href="feedback.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Contact Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AquaPure</h3>
+                    <p>Providing clean, safe, and affordable water to every Filipino home.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="dashboard.html">My Dashboard</a></li>
+                        <li><a href="reservation.html">Make Reservation</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AquaPure Refilling Station. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const icon = button.querySelector('.faq-icon');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem) {
+                    item.querySelector('.faq-answer').style.maxHeight = '0';
+                    item.querySelector('.faq-icon').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0';
+                icon.textContent = '+';
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.textContent = '−';
+            }
+        }
+
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span:first-child').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = '../index.html';
+            }
+        }
+
+        // Live Chat Functionality
+        function openLiveChat() {
+            const chatWindow = document.createElement('div');
+            chatWindow.id = 'liveChatWindow';
+            chatWindow.innerHTML = `
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👋</div>
+                            <div>
+                                <h4 style="margin: 0; font-size: 1rem;">AquaPure Support</h4>
+                                <p style="margin: 0; font-size: 0.85rem; opacity: 0.9;">We're here to help!</p>
+                            </div>
+                        </div>
+                        <button onclick="closeLiveChat()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s ease;">✕</button>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <p>Hello! Welcome to AquaPure support. How can we help you today?</p>
+                            </div>
+                            <span class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button onclick="sendMessage()" class="chat-send-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(chatWindow);
+            document.getElementById('chatInput').focus();
+        }
+
+        function closeLiveChat() {
+            const chatWindow = document.getElementById('liveChatWindow');
+            if (chatWindow) {
+                chatWindow.remove();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            // Add user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'message user-message';
+            userMessageDiv.innerHTML = `
+                <div class="message-content">
+                    <p>${message}</p>
+                </div>
+                <span class="message-time">${time}</span>
+            `;
+            messagesContainer.appendChild(userMessageDiv);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Auto-reply after 1 second
+            setTimeout(() => {
+                const botReply = getBotReply(message.toLowerCase());
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.className = 'message bot-message';
+                botMessageDiv.innerHTML = `
+                    <div class="message-content">
+                        <p>${botReply}</p>
+                    </div>
+                    <span class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                `;
+                messagesContainer.appendChild(botMessageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+
+        function getBotReply(message) {
+            if (message.includes('price') || message.includes('cost') || message.includes('rate')) {
+                return "Our water refilling rates are ₱20 per gallon. Home delivery has a ₱50 delivery fee, and Express Service has a ₱100 fee for 2-hour delivery.";
+            } else if (message.includes('delivery') || message.includes('deliver')) {
+                return "We offer home delivery service! Standard delivery is ₱50, and Express Service (within 2 hours) is ₱100. You can schedule your preferred time when making a reservation.";
+            } else if (message.includes('order') || message.includes('reservation')) {
+                return "To make a reservation, click on 'Make Reservation' in the menu. Fill in your details, select service type, quantity, and preferred time. We accept GCash, PayMaya, and Cash on Delivery!";
+            } else if (message.includes('payment') || message.includes('pay')) {
+                return "We accept GCash, PayMaya, and Cash on Delivery. For GCash and PayMaya, you'll need to provide your account number and transaction reference.";
+            } else if (message.includes('subscription') || message.includes('plan')) {
+                return "We offer subscription plans! Basic (20 gallons) - ₱400/month, Standard (40 gallons) - ₱750/month, Premium (60 gallons) - ₱1,100/month, and Family (80 gallons) - ₱1,400/month. All with FREE delivery!";
+            } else if (message.includes('cancel')) {
+                return "You can cancel pending orders from your dashboard. Go to 'My Dashboard', find your order, and click 'Cancel Order'. Confirmed orders may require contacting support.";
+            } else if (message.includes('hours') || message.includes('open') || message.includes('time')) {
+                return "We're open Monday to Saturday, 7:00 AM to 8:00 PM. Orders can be placed 24/7 through our website!";
+            } else if (message.includes('contact') || message.includes('phone') || message.includes('call')) {
+                return "You can reach us at +63 912 345 6789 or email support@aquapure.com. We're happy to assist you!";
+            } else if (message.includes('hi') || message.includes('hello') || message.includes('hey')) {
+                return "Hello! How can I help you today? You can ask about pricing, delivery, orders, or anything else!";
+            } else if (message.includes('thank') || message.includes('thanks')) {
+                return "You're welcome! Is there anything else I can help you with?";
+            } else {
+                return "Thank you for your message! For detailed assistance, please call us at +63 912 345 6789 or email support@aquapure.com. Is there anything specific I can help you with regarding pricing, delivery, or orders?";
+            }
+        }
+    </script>
+
+    <style>
+        #liveChatWindow {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 380px;
+            max-width: calc(100vw - 40px);
+            z-index: 10000;
+            animation: slideInUp 0.3s ease;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            max-height: 80vh;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            color: white;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+        }
+
+        .message-content {
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            word-wrap: break-word;
+        }
+
+        .bot-message .message-content {
+            background: white;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            color: white;
+        }
+
+        .message-content p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #94A3B8;
+            padding: 0 0.5rem;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        #chatInput {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #chatInput:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .chat-send-btn {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            #liveChatWindow {
+                width: calc(100vw - 20px);
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+    <script src="../js/notifications.js"></script>
+</body>
+</html>

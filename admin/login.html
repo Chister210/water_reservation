@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Login - AquaPure">
+    <title>Admin Login - AquaPure</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script src="../js/api-helper.js"></script>`n    <script src="../js/auth.js" defer></script>
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="auth-branding">
+                <h1>💧 AquaPure Admin</h1>
+                <h2>Administrative Access</h2>
+                <p>Secure admin portal for managing water refilling operations and customer reservations.</p>
+                <div class="auth-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Manage Reservations</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>User Management</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Analytics & Reports</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Admin Login Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <div class="icon-circle">
+                        <span class="icon-large">🔐</span>
+                    </div>
+                    <h2>Admin Login</h2>
+                    <p>Enter your admin credentials</p>
+                </div>
+
+                <form id="adminLoginForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input 
+                                type="email" 
+                                id="adminEmail" 
+                                name="email" 
+                                placeholder="admin@aquapure.com" 
+                                required
+                                autocomplete="email"
+                            >
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">Admin Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="adminPassword" 
+                                name="password" 
+                                placeholder="Enter admin password" 
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <span class="eye-icon">👁️</span>
+                            </button>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberAdmin" name="rememberMe">
+                            <span>Keep me logged in</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span class="btn-text">Login to Admin Panel</span>
+                        <span class="btn-loader"></span>
+                    </button>
+
+                    <div class="auth-footer">
+                        <p><a href="../index.html">← Back to Website</a></p>
+                        <p style="margin-top: 1rem; font-size: 0.85rem; color: #EF4444;">
+                            ⚠️ Authorized personnel only
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-bg"></div>
+
+    <script>
+        // Admin Login Logic
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            // Simple validation
+            if (!email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.classList.add('loading');
+
+            try {
+                // Call PHP admin login API
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_login.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                
+                submitBtn.classList.remove('loading');
+
+                if (data.success) {
+                    // Set admin session
+                    localStorage.setItem('isAdmin', 'true');
+                    localStorage.setItem('adminId', data.admin.id);
+                    localStorage.setItem('adminName', data.admin.name);
+                    localStorage.setItem('adminEmail', data.admin.email);
+                    localStorage.setItem('adminRole', data.admin.role);
+
+                    showNotification('Admin login successful!', 'success');
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    showNotification(data.message || 'Invalid admin credentials', 'error');
+                }
+            } catch (error) {
+                submitBtn.classList.remove('loading');
+                console.error('Admin login error:', error);
+                showNotification('Connection error. Please try again.', 'error');
+            }
+        });
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #10B981, #059669)' : 'linear-gradient(135deg, #EF4444, #DC2626)'};
+                color: white;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideIn 0.5s ease-out;
+                font-weight: 600;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

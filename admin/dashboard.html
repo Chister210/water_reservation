@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AquaPure</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F8FAFC;
+        }
+        
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .admin-logo {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .admin-logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .admin-logo p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        .admin-menu {
+            list-style: none;
+        }
+        
+        .admin-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-menu a:hover, .admin-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .menu-icon {
+            font-size: 1.3rem;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h2 {
+            color: #0F172A;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3B82F6 0%, #1D4ED8 100%);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #64748B;
+            font-size: 0.95rem;
+        }
+        
+        .stat-change {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .stat-change.positive {
+            color: #10B981;
+        }
+        
+        .stat-change.negative {
+            color: #EF4444;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .content-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .content-card h3 {
+            margin-bottom: 1.5rem;
+            color: #0F172A;
+        }
+        
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            text-align: left;
+            padding: 1rem;
+            background: #F8FAFC;
+            color: #64748B;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .status-badge {
+            padding: 0.5rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .status-confirmed {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .status-completed {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+        
+        /* Activity List */
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            font-size: 1.5rem;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-text {
+            color: #0F172A;
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-time {
+            font-size: 0.85rem;
+            color: #64748B;
+        }
+        
+        .btn-logout {
+            background: #EF4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-logout:hover {
+            background: #DC2626;
+        }
+        
+        @media (max-width: 1024px) {
+            .admin-sidebar {
+                width: 240px;
+            }
+            .admin-main {
+                margin-left: 240px;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                position: fixed;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 2000;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+            
+            .admin-sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .admin-main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .admin-user {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .data-table {
+                font-size: 0.85rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.75rem 0.5rem;
+            }
+            
+            .activity-list {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .admin-main {
+                padding: 0.5rem;
+            }
+            
+            .admin-header {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+            
+            .admin-header h2 {
+                font-size: 1.25rem;
+            }
+            
+            .admin-user > div:first-of-type {
+                display: none;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+            
+            .stat-icon {
+                font-size: 2rem;
+            }
+            
+            .stat-value {
+                font-size: 1.75rem;
+            }
+            
+            .data-table {
+                font-size: 0.75rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.5rem 0.25rem;
+            }
+            
+            .content-card {
+                padding: 1rem;
+            }
+            
+            .content-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h1>💧 AquaPure</h1>
+                <p>Admin Panel</p>
+            </div>
+            <ul class="admin-menu">
+                <li><a href="dashboard.html" class="active"><span class="menu-icon">📊</span> Dashboard</a></li>
+                <li><a href="reservations.html"><span class="menu-icon">📋</span> Reservations</a></li>
+                <li><a href="users.html"><span class="menu-icon">👥</span> Users</a></li>
+                <li><a href="products.html"><span class="menu-icon">💧</span> Products</a></li>
+                <li><a href="feedback.html"><span class="menu-icon">💬</span> Feedback</a></li>
+                <li><a href="reports.html"><span class="menu-icon">📈</span> Reports</a></li>
+                <li><a href="settings.html"><span class="menu-icon">⚙️</span> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <div class="admin-header">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p style="color: #64748B; margin-top: 0.25rem;">Welcome back, Admin!</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="notification-container">
+                        <button onclick="toggleNotifications()" class="notification-btn">
+                            🔔
+                            <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
+                        </button>
+                        <div id="notificationDropdown" class="notification-dropdown" style="display: none;">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button onclick="markAllAsRead()" class="mark-all-read">Mark all as read</button>
+                            </div>
+                            <div id="notificationList" class="notification-list">
+                                <p class="no-notifications">No notifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-user">
+                        <div class="admin-avatar">👤</div>
+                        <div>
+                            <div style="font-weight: 600;">Admin User</div>
+                            <div style="font-size: 0.85rem; color: #64748B;">Administrator</div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-value" id="totalReservations">0</div>
+                    <div class="stat-label">Total Reservations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value" id="totalRevenue">₱0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-value" id="pendingOrders">0</div>
+                    <div class="stat-label">Pending Orders</div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Recent Reservations -->
+                <div class="content-card">
+                    <h3>Recent Reservations</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Payment</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentReservationsTable">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 2rem;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="content-card">
+                    <h3>Recent Activity</h3>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon">👤</div>
+                            <div class="activity-content">
+                                <div class="activity-text">New user registered</div>
+                                <div class="activity-time">2 minutes ago</div>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">📦</div>
+                            <div class="activity-content">
+                                <div class="activity-text">New reservation created</div>
+                                <div class="activity-time">15 minutes ago</div>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-content">
+                                <div class="activity-text">Order #RES-001232 completed</div>
+                                <div class="activity-time">1 hour ago</div>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">💬</div>
+                            <div class="activity-content">
+                                <div class="activity-text">New feedback received</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">🔔</div>
+                            <div class="activity-content">
+                                <div class="activity-text">Payment received ₱350</div>
+                                <div class="activity-time">3 hours ago</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check admin authentication
+        if (localStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_dashboard.php`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const stats = data.stats;
+                    
+                    // Update statistics
+                    document.getElementById('totalReservations').textContent = stats.total_reservations;
+                    document.getElementById('totalUsers').textContent = stats.total_users;
+                    document.getElementById('totalRevenue').textContent = '₱' + stats.total_revenue.toLocaleString();
+                    document.getElementById('pendingOrders').textContent = stats.pending_reservations;
+
+                    // Display recent reservations
+                    displayRecentReservations(stats.recent_reservations);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        function displayRecentReservations(reservations) {
+            const tbody = document.getElementById('recentReservationsTable');
+            
+            if (!reservations || reservations.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">No reservations yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = reservations.map(res => `
+                <tr>
+                    <td>${res.order_id}</td>
+                    <td>${res.full_name || res.user_name || 'Guest'}</td>
+                    <td>${res.service || 'N/A'}</td>
+                    <td>${formatDate(res.created_at)}</td>
+                    <td><span class="status-badge status-${res.status}">${res.status ? res.status.charAt(0).toUpperCase() + res.status.slice(1) : 'Pending'}</span></td>
+                    <td>COD</td>
+                    <td>₱${parseFloat(res.total_price || 0).toFixed(2)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function formatServiceType(type) {
+            const types = {
+                'refill': 'Refill',
+                'delivery': 'Home Delivery',
+                'express': 'Express',
+                'subscription': 'Subscription'
+            };
+            return types[type] || type;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function formatPaymentMethod(method) {
+            if (method === 'gcash') {
+                return '<img src="../images/gcash logo.png" alt="GCash" style="height: 16px;">';
+            } else if (method === 'paymaya') {
+                return '<img src="../images/paymaya logo.png" alt="PayMaya" style="height: 16px;">';
+            } else {
+                return '💵 COD';
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isAdmin');
+                localStorage.removeItem('adminId');
+                localStorage.removeItem('adminName');
+                localStorage.removeItem('adminEmail');
+                localStorage.removeItem('adminRole');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Load dashboard on page load
+        loadDashboard();
+    </script>
+    <script src="../js/api-helper.js"></script>`n    <script src="../js/admin-notifications.js"></script>
+</body>
+</html>

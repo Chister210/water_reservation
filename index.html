@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium water refilling station - Reserve your water delivery online">
+    <title>AquaPure Water Refilling Reservation System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>💧 AquaPure Refilling Station</h1>
+            </div>
+            <nav class="main-nav">
+                <ul id="mainNavList">
+                    <li><a href="#home" class="nav-home-link">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions" id="userActions">
+                <!-- Logged out state -->
+                <div class="auth-buttons" id="authButtons">
+                    <a href="pages/login.html" class="nav-btn">Login</a>
+                    <a href="pages/signup.html" class="nav-btn nav-btn-primary">Sign Up</a>
+                </div>
+                <!-- Logged in state (hidden by default) -->
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <button class="notification-btn" id="notificationBtn">
+                        <span class="bell-icon">🔔</span>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-menu-btn" id="userMenuBtn">
+                            <span class="user-avatar">👤</span>
+                            <span class="user-name" id="userName">Welcome, User</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="user/reservation.html">Make Reservation</a>
+                            <a href="user/dashboard.html">My Orders</a>
+                            <a href="user/feedback.html">Feedback</a>
+                            <a href="user/support.html">Support</a>
+                            <a href="#" id="logoutBtn">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Pure. Clean. Refreshing.</h2>
+                <p>Your trusted partner for premium water refilling services. Sign up and start ordering today!</p>
+                <a href="pages/signup.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <div class="hero-image">
+                <img src="images/1.png" alt="Water Refilling Service" style="max-width: 500px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/2.jpg" alt="Water Refilling" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        </div>
+                        <h3>Water Refilling</h3>
+                        <p>Premium purified water through advanced filtration systems ensuring 99.9% purity</p>
+                        <p class="price">₱20 per gallon</p>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/3.jpeg" alt="Home Delivery" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        </div>
+                        <h3>Home Delivery</h3>
+                        <p>Convenient door-to-door delivery service for your water needs</p>
+                        <p class="price">₱50 delivery fee</p>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/4.png" alt="Subscription Plans" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        </div>
+                        <h3>Subscription Plans</h3>
+                        <p>Weekly or monthly subscriptions with discounted rates and priority service</p>
+                        <p class="price">Starting at ₱400/month</p>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-image">
+                            <img src="images/5.jpg" alt="Express Service" style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
+                        </div>
+                        <h3>Express Service</h3>
+                        <p>Same-day delivery for urgent water refilling needs</p>
+                        <p class="price">₱100 express fee</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="reservation" class="reservation">
+            <div class="container">
+                <h2 class="section-title">Ready to Get Started?</h2>
+                <div class="cta-content">
+                    <p class="cta-description">Sign up now to start ordering premium purified water delivered to your doorstep. Join thousands of satisfied customers!</p>
+                    <div class="cta-buttons">
+                        <a href="pages/signup.html" class="btn btn-primary btn-large">Create Account</a>
+                        <a href="pages/login.html" class="btn btn-secondary btn-large">Login to Order</a>
+                    </div>
+                    <div class="cta-features">
+                        <div class="cta-feature">
+                            <span class="feature-icon">⚡</span>
+                            <span>Fast Delivery</span>
+                        </div>
+                        <div class="cta-feature">
+                            <span class="feature-icon">💳</span>
+                            <span>Multiple Payment Options</span>
+                        </div>
+                        <div class="cta-feature">
+                            <span class="feature-icon">🔒</span>
+                            <span>Secure & Safe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About AquaPure</h2>
+                <div class="about-content">
+                    <article class="about-text">
+                        <h3>Your Trusted Water Partner Since 2015</h3>
+                        <p>AquaPure Refilling Station has been serving the community with premium quality purified water for over 8 years. Our state-of-the-art filtration system ensures every drop meets the highest standards of purity and safety.</p>
+                        <p>We use a multi-stage purification process including sediment filtration, activated carbon filtration, reverse osmosis, and UV sterilization to guarantee clean, safe, and refreshing water for your family.</p>
+                        <div class="features">
+                            <div class="feature-item">
+                                <strong>✓</strong> FDA Approved
+                            </div>
+                            <div class="feature-item">
+                                <strong>✓</strong> Regular Water Testing
+                            </div>
+                            <div class="feature-item">
+                                <strong>✓</strong> Eco-Friendly Process
+                            </div>
+                            <div class="feature-item">
+                                <strong>✓</strong> 24/7 Customer Support
+                            </div>
+                        </div>
+                    </article>
+                    <aside class="about-stats">
+                        <div class="stat-card">
+                            <h4>10,000+</h4>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>500K+</h4>
+                            <p>Gallons Delivered</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>99.9%</h4>
+                            <p>Purity Level</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>📍 Location</h3>
+                            <p>123 Water Street, Barangay Centro<br>Manila, Philippines 1000</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>📞 Phone</h3>
+                            <p>+63 912 345 6789<br>+63 917 876 5432</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>✉️ Email</h3>
+                            <p>info@aquapure.com<br>support@aquapure.com</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>🕒 Business Hours</h3>
+                            <p>Monday - Saturday: 7:00 AM - 8:00 PM<br>Sunday: 8:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <a href="https://maps.google.com/?q=AquaPure+Water+Refilling+Station+Manila" class="map-placeholder" target="_blank" rel="noopener noreferrer" style="text-decoration: none; cursor: pointer; transition: transform 0.3s ease;">
+                        <p style="margin: 0;">📍 Map Location</p>
+                        <p style="margin: 0.5rem 0 0 0;">Click to view on Google Maps</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AquaPure</h3>
+                    <p>Providing clean, safe, and affordable water to every Filipino home.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#reservation">Reservation</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="https://facebook.com/aquapure" class="social-link" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://instagram.com/aquapure" class="social-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://twitter.com/aquapure" class="social-link" target="_blank" rel="noopener noreferrer">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AquaPure Refilling Station. All rights reserved. | <a href="#" id="privacyLink">Privacy Policy</a> | <a href="#" id="termsLink">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔒 Privacy Policy</h2>
+                <button class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Information Collection</h3>
+                <p>We collect information that you provide directly to us when you create an account, make a reservation, or contact us for support. This includes:</p>
+                <ul>
+                    <li>Personal information (name, email, phone number)</li>
+                    <li>Delivery address and location information</li>
+                    <li>Payment information</li>
+                    <li>Order history and preferences</li>
+                </ul>
+
+                <h3>How We Use Your Information</h3>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Process and fulfill your water refilling orders</li>
+                    <li>Send you order confirmations and updates</li>
+                    <li>Respond to your comments, questions, and customer service requests</li>
+                    <li>Improve our services and develop new features</li>
+                    <li>Send you marketing communications (with your consent)</li>
+                </ul>
+
+                <h3>Information Sharing</h3>
+                <p>We do not sell, trade, or rent your personal information to third parties. We may share your information with:</p>
+                <ul>
+                    <li>Service providers who help us operate our business</li>
+                    <li>Delivery partners for order fulfillment</li>
+                    <li>Legal authorities when required by law</li>
+                </ul>
+
+                <h3>Data Security</h3>
+                <p>We implement appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Your password is encrypted, and we use secure connections (SSL/TLS) for data transmission.</p>
+
+                <h3>Your Rights</h3>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access and update your personal information</li>
+                    <li>Request deletion of your account and data</li>
+                    <li>Opt-out of marketing communications</li>
+                    <li>Request a copy of your data</li>
+                </ul>
+
+                <h3>Contact Us</h3>
+                <p>If you have any questions about this Privacy Policy, please contact us at privacy@aquapure.com or call us at (02) 1234-5678.</p>
+
+                <p class="modal-footer-text">Last updated: December 7, 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Terms of Service</h2>
+                <button class="modal-close" onclick="closeModal('termsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing and using AquaPure Water Refilling Reservation System, you accept and agree to be bound by the terms and conditions of this agreement.</p>
+
+                <h3>2. Service Description</h3>
+                <p>AquaPure provides water refilling and delivery services. We reserve the right to modify, suspend, or discontinue any aspect of our service at any time.</p>
+
+                <h3>3. User Accounts</h3>
+                <p>You are responsible for:</p>
+                <ul>
+                    <li>Maintaining the confidentiality of your account credentials</li>
+                    <li>All activities that occur under your account</li>
+                    <li>Providing accurate and complete information</li>
+                    <li>Updating your information to keep it current</li>
+                </ul>
+
+                <h3>4. Orders and Payments</h3>
+                <p>All orders are subject to acceptance and availability. We reserve the right to refuse or cancel any order. Payment must be made through our accepted payment methods (GCash, PayMaya, or Cash on Delivery).</p>
+
+                <h3>5. Delivery Terms</h3>
+                <ul>
+                    <li>Delivery times are estimates and not guaranteed</li>
+                    <li>You must provide accurate delivery information</li>
+                    <li>Someone must be present to receive the delivery</li>
+                    <li>Delivery fees may apply based on location</li>
+                </ul>
+
+                <h3>6. Cancellation and Refunds</h3>
+                <p>Orders can be cancelled up to 2 hours before the scheduled delivery time. Refunds will be processed within 5-7 business days for prepaid orders.</p>
+
+                <h3>7. Product Quality</h3>
+                <p>We guarantee the quality of our water. If you have any concerns about water quality, please contact us immediately at support@aquapure.com.</p>
+
+                <h3>8. Limitation of Liability</h3>
+                <p>AquaPure shall not be liable for any indirect, incidental, special, or consequential damages resulting from the use or inability to use our service.</p>
+
+                <h3>9. User Conduct</h3>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Use the service for any illegal purposes</li>
+                    <li>Interfere with or disrupt the service</li>
+                    <li>Attempt to gain unauthorized access to our systems</li>
+                    <li>Provide false or misleading information</li>
+                </ul>
+
+                <h3>10. Changes to Terms</h3>
+                <p>We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the new terms.</p>
+
+                <h3>11. Contact Information</h3>
+                <p>For any questions regarding these terms, please contact us at:</p>
+                <ul>
+                    <li>Email: support@aquapure.com</li>
+                    <li>Phone: (02) 1234-5678</li>
+                    <li>Address: 123 Water Street, Manila, Philippines</li>
+                </ul>
+
+                <p class="modal-footer-text">Last updated: December 7, 2025</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

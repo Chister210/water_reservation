@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test LocalStorage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+        .status {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h1>LocalStorage Test</h1>
+    
+    <div class="status" id="status">
+        Status will appear here...
+    </div>
+    
+    <button onclick="setLogin()">Set Login Data</button>
+    <button onclick="checkLogin()">Check Login Data</button>
+    <button onclick="clearLogin()">Clear Login Data</button>
+    <button onclick="goHome()">Go to Home Page</button>
+    
+    <script>
+        function setLogin() {
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userId', '123');
+            localStorage.setItem('userName', 'Test User');
+            localStorage.setItem('userEmail', 'test@example.com');
+            updateStatus('Login data set!');
+        }
+        
+        function checkLogin() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userId = localStorage.getItem('userId');
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            updateStatus(`
+                <strong>Current Storage:</strong><br>
+                isLoggedIn: ${isLoggedIn}<br>
+                userId: ${userId}<br>
+                userName: ${userName}<br>
+                userEmail: ${userEmail}
+            `);
+        }
+        
+        function clearLogin() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            updateStatus('Login data cleared!');
+        }
+        
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+        
+        function updateStatus(message) {
+            document.getElementById('status').innerHTML = message;
+        }
+        
+        // Check on load
+        checkLogin();
+    </script>
+</body>
+</html>

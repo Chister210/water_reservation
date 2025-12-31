@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations Management - AquaPure Admin</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F8FAFC;
+        }
+        
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .admin-logo {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .admin-logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .admin-logo p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        .admin-menu {
+            list-style: none;
+        }
+        
+        .admin-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-menu a:hover, .admin-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .menu-icon {
+            font-size: 1.3rem;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+            width: calc(100% - 280px);
+            overflow-x: auto;
+        }
+        
+        .admin-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h2 {
+            color: #0F172A;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        .btn-logout {
+            background: #EF4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-logout:hover {
+            background: #DC2626;
+        }
+        
+        /* Filters */
+        .filters-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #64748B;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #E2E8F0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1440px;
+        }
+        
+        .data-table th {
+            text-align: left;
+            padding: 1.2rem 1rem;
+            background: #F8FAFC;
+            color: #64748B;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid #E2E8F0;
+            white-space: nowrap;
+        }
+        
+        .data-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #E2E8F0;
+            color: #0F172A;
+            vertical-align: middle;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        
+        .data-table tbody tr {
+            background: white;
+        }
+        
+        .data-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+        
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .status-badge {
+            padding: 0.5rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FCD34D;
+        }
+        
+        .status-confirmed {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #6EE7B7;
+        }
+        
+        .status-completed {
+            background: #DBEAFE;
+            color: #1E40AF;
+            border: 1px solid #93C5FD;
+        }
+        
+        .status-cancelled {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        
+        .btn-action {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .btn-view {
+            background: #3B82F6;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #2563EB;
+        }
+        
+        .btn-edit {
+            background: #10B981;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background: #059669;
+        }
+
+        .btn-confirm {
+            background: #10B981;
+            color: white;
+        }
+        
+        .btn-confirm:hover {
+            background: #059669;
+        }
+
+        .btn-done {
+            background: #3B82F6;
+            color: white;
+        }
+        
+        .btn-done:hover {
+            background: #2563EB;
+        }
+        
+        .btn-delete {
+            background: #EF4444;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background: #DC2626;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748B;
+        }
+        
+        .detail-row {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #64748B;
+            width: 150px;
+        }
+        
+        .detail-value {
+            color: #0F172A;
+        }
+        
+        @media (max-width: 1024px) {
+            .admin-sidebar {
+                width: 240px;
+            }
+            .admin-main {
+                margin-left: 240px;
+            }
+            
+            .data-table {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                position: fixed;
+                transform: translateX(-100%);
+                z-index: 2000;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+            
+            .admin-main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .admin-user {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .filter-group {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+            
+            .filter-btn {
+                flex: 1;
+                min-width: 80px;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .data-table {
+                font-size: 0.75rem;
+                min-width: 800px;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.75rem 0.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.35rem;
+            }
+            
+            .btn-action {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .admin-main {
+                padding: 0.5rem;
+            }
+            
+            .admin-header {
+                padding: 1rem;
+            }
+            
+            .admin-header h2 {
+                font-size: 1.25rem;
+            }
+            
+            .admin-user > div:not(:has(button)) {
+                display: none;
+            }
+            
+            .filters-bar {
+                padding: 1rem;
+            }
+            
+            .filter-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .data-table {
+                font-size: 0.7rem;
+                min-width: 700px;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+                padding: 0.75rem 0;
+            }
+            
+            .detail-label {
+                width: 100%;
+                margin-bottom: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h1>💧 AquaPure</h1>
+                <p>Admin Panel</p>
+            </div>
+            <ul class="admin-menu">
+                <li><a href="dashboard.html"><span class="menu-icon">📊</span> Dashboard</a></li>
+                <li><a href="reservations.html" class="active"><span class="menu-icon">📋</span> Reservations</a></li>
+                <li><a href="users.html"><span class="menu-icon">👥</span> Users</a></li>
+                <li><a href="products.html"><span class="menu-icon">💧</span> Products</a></li>
+                <li><a href="feedback.html"><span class="menu-icon">💬</span> Feedback</a></li>
+                <li><a href="reports.html"><span class="menu-icon">📈</span> Reports</a></li>
+                <li><a href="settings.html"><span class="menu-icon">⚙️</span> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <div class="admin-header">
+                <div>
+                    <h2>Reservations Management</h2>
+                    <p style="color: #64748B; margin-top: 0.25rem;">Manage all customer reservations</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="notification-container">
+                        <button onclick="toggleNotifications()" class="notification-btn">
+                            🔔
+                            <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
+                        </button>
+                        <div id="notificationDropdown" class="notification-dropdown" style="display: none;">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button onclick="markAllAsRead()" class="mark-all-read">Mark all as read</button>
+                            </div>
+                            <div id="notificationList" class="notification-list">
+                                <p class="no-notifications">No notifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-user">
+                        <div class="admin-avatar">👤</div>
+                        <div>
+                            <div style="font-weight: 600;">Admin User</div>
+                            <div style="font-size: 0.85rem; color: #64748B;">Administrator</div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by Order ID, Customer Name, or Phone...">
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-status="all">All</button>
+                    <button class="filter-btn" data-status="pending">Pending</button>
+                    <button class="filter-btn" data-status="confirmed">Confirmed</button>
+                    <button class="filter-btn" data-status="completed">Completed</button>
+                    <button class="filter-btn" data-status="cancelled">Cancelled</button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <colgroup>
+                        <col style="width: 180px;">
+                        <col style="width: 160px;">
+                        <col style="width: 130px;">
+                        <col style="width: 170px;">
+                        <col style="width: 120px;">
+                        <col style="width: 80px;">
+                        <col style="width: 120px;">
+                        <col style="width: 130px;">
+                        <col style="width: 100px;">
+                        <col style="width: 240px;">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>ORDER ID</th>
+                            <th>CUSTOMER</th>
+                            <th>CONTACT</th>
+                            <th>SERVICE</th>
+                            <th>DATE</th>
+                            <th>TIME</th>
+                            <th>STATUS</th>
+                            <th>PAYMENT</th>
+                            <th>AMOUNT</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTable">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 2rem;">Loading reservations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reservation Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check admin authentication
+        if (localStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        let allReservations = [];
+        let currentFilter = 'all';
+
+        // Load reservations from API
+        async function loadReservations(status = '', search = '') {
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                let url = `${basePath}/php/admin_reservations.php?`;
+                if (status) url += `status=${status}&`;
+                if (search) url += `search=${search}`;
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success) {
+                    allReservations = data.reservations;
+                    displayReservations(allReservations);
+                }
+            } catch (error) {
+                console.error('Error loading reservations:', error);
+                document.getElementById('reservationsTable').innerHTML = 
+                    '<tr><td colspan="10" style="text-align: center; padding: 2rem; color: red;">Error loading reservations</td></tr>';
+            }
+        }
+
+        function displayReservations(reservations) {
+            const tbody = document.getElementById('reservationsTable');
+            
+            if (reservations.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem;">No reservations found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = reservations.map(res => `
+                <tr data-status="${res.status}">
+                    <td style="font-weight: 600; color: #3B82F6;">#${res.order_id || 'N/A'}</td>
+                    <td style="font-weight: 600;">${(res.full_name || res.user_name || 'Guest').substring(0, 20)}</td>
+                    <td>${res.phone || 'N/A'}</td>
+                    <td>${res.service || 'N/A'}</td>
+                    <td>${formatDate(res.delivery_date)}</td>
+                    <td>${res.delivery_time || 'N/A'}</td>
+                    <td><span class="status-badge status-${res.status}">${res.status.charAt(0).toUpperCase() + res.status.slice(1)}</span></td>
+                    <td>COD</td>
+                    <td style="font-weight: 600;">₱${parseFloat(res.total_price || 0).toFixed(2)}</td>
+                    <td style="white-space: nowrap;">
+                        <div class="action-buttons">
+                            <button class="btn-action btn-view" onclick='viewReservation(${JSON.stringify(res).replace(/'/g, "&#39;")})'>View</button>
+                            ${res.status === 'pending' ? `<button class="btn-action btn-confirm" onclick="confirmReservation(${res.id}, '${res.order_id}')">Confirm</button>` : ''}
+                            ${res.status === 'confirmed' ? `<button class="btn-action btn-done" onclick="markAsDone(${res.id}, '${res.order_id}')">Done</button>` : ''}
+                            <button class="btn-action btn-delete" onclick="deleteReservation(${res.id}, '${res.order_id}')">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function formatServiceType(type) {
+            const types = {
+                'refill': 'Walk-in Refilling',
+                'delivery': 'Home Delivery',
+                'express': 'Express Service',
+                'subscription': 'Subscription Plan'
+            };
+            return types[type] || type;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function formatPaymentMethod(method) {
+            if (method === 'gcash') {
+                return '<img src="../images/gcash logo.png" alt="GCash" style="height: 20px; vertical-align: middle; margin-right: 5px;"> GCash';
+            } else if (method === 'paymaya') {
+                return '<img src="../images/paymaya logo.png" alt="PayMaya" style="height: 20px; vertical-align: middle; margin-right: 5px;"> PayMaya';
+            } else {
+                return '<span style="font-size: 1.2rem;">💵</span> COD';
+            }
+        }
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const status = this.dataset.status;
+                currentFilter = status;
+                
+                if (status === 'all') {
+                    loadReservations();
+                } else {
+                    loadReservations(status);
+                }
+            });
+        });
+
+        // Search functionality
+        let searchTimeout;
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const searchTerm = e.target.value.trim();
+                if (currentFilter === 'all') {
+                    loadReservations('', searchTerm);
+                } else {
+                    loadReservations(currentFilter, searchTerm);
+                }
+            }, 500);
+        });
+
+        function viewReservation(reservation) {
+            const modal = document.getElementById('viewModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalBody.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Order ID:</div>
+                    <div class="detail-value">#${reservation.order_id}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Customer:</div>
+                    <div class="detail-value">${reservation.full_name}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Contact:</div>
+                    <div class="detail-value">${reservation.phone}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Email:</div>
+                    <div class="detail-value">${reservation.email}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Delivery Address:</div>
+                    <div class="detail-value">${reservation.delivery_address}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Service Type:</div>
+                    <div class="detail-value">${formatServiceType(reservation.service_type)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Quantity:</div>
+                    <div class="detail-value">${reservation.quantity} Gallons</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Preferred Date:</div>
+                    <div class="detail-value">${formatDate(reservation.preferred_date)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Preferred Time:</div>
+                    <div class="detail-value">${reservation.preferred_time}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Payment Method:</div>
+                    <div class="detail-value">${formatPaymentMethod(reservation.payment_method)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Total Amount:</div>
+                    <div class="detail-value">₱${reservation.total_amount}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Status:</div>
+                    <div class="detail-value"><span class="status-badge status-${reservation.status}">${reservation.status.charAt(0).toUpperCase() + reservation.status.slice(1)}</span></div>
+                </div>
+                ${reservation.special_instructions ? `
+                <div class="detail-row">
+                    <div class="detail-label">Special Instructions:</div>
+                    <div class="detail-value">${reservation.special_instructions}</div>
+                </div>
+                ` : ''}
+                <div class="detail-row">
+                    <div class="detail-label">Order Date:</div>
+                    <div class="detail-value">${formatDate(reservation.created_at)}</div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('viewModal').classList.remove('active');
+        }
+
+        async function rejectReservation(id, orderId) {
+            if (!confirm(`Reject reservation ${orderId}?`)) return;
+
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_reservations.php`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        reservationId: id,
+                        status: 'confirmed'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Reservation ${orderId} confirmed successfully!`);
+                    loadReservations(currentFilter === 'all' ? '' : currentFilter);
+                } else {
+                    alert('Failed to confirm reservation: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error confirming reservation:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        async function confirmReservation(id, orderId) {
+            if (!confirm(`Confirm reservation ${orderId}?`)) return;
+
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_reservations.php`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        reservationId: id,
+                        status: 'confirmed'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Reservation ${orderId} confirmed!`);
+                    loadReservations(currentFilter === 'all' ? '' : currentFilter);
+                } else {
+                    alert('Failed to confirm reservation: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error confirming reservation:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        async function markAsDone(id, orderId) {
+            if (!confirm(`Mark reservation ${orderId} as completed?`)) return;
+
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_reservations.php`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        reservationId: id,
+                        status: 'completed'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Reservation ${orderId} marked as completed!`);
+                    loadReservations(currentFilter === 'all' ? '' : currentFilter);
+                } else {
+                    alert('Failed to mark as completed: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error marking as completed:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        async function editStatus(id, orderId) {
+            const newStatus = prompt('Enter new status (pending/confirmed/completed/cancelled):');
+            if (!newStatus) return;
+            
+            const status = newStatus.toLowerCase();
+            if (!['pending', 'confirmed', 'completed', 'cancelled'].includes(status)) {
+                alert('Invalid status. Please use: pending, confirmed, completed, or cancelled');
+                return;
+            }
+
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_reservations.php`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        reservationId: id,
+                        status: status
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Status updated to: ${status}`);
+                    loadReservations(currentFilter === 'all' ? '' : currentFilter);
+                } else {
+                    alert('Failed to update status: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        async function deleteReservation(id, orderId) {
+            if (!confirm(`Are you sure you want to delete reservation #${orderId}?`)) return;
+
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/admin_reservations.php?id=${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Reservation #${orderId} deleted successfully`);
+                    loadReservations(currentFilter === 'all' ? '' : currentFilter);
+                } else {
+                    alert('Failed to delete reservation: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error deleting reservation:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isAdmin');
+                localStorage.removeItem('adminId');
+                localStorage.removeItem('adminName');
+                localStorage.removeItem('adminEmail');
+                localStorage.removeItem('adminRole');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('viewModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Load reservations on page load
+        loadReservations();
+    </script>
+    <script src="../js/api-helper.js"></script>`n    <script src="../js/admin-notifications.js"></script>
+</body>
+</html>

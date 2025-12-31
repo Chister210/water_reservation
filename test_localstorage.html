@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>LocalStorage Test</title></head>
+<body>
+<h1>LocalStorage Test</h1>
+<p>User ID: <span id='userId'></span></p>
+<p>User Name: <span id='userName'></span></p>
+<p>User Email: <span id='userEmail'></span></p>
+<script>
+document.getElementById('userId').textContent = localStorage.getItem('userId') || 'NOT SET';
+document.getElementById('userName').textContent = localStorage.getItem('userName') || 'NOT SET';
+document.getElementById('userEmail').textContent = localStorage.getItem('userEmail') || 'NOT SET';
+console.log('All localStorage:', localStorage);
+</script>
+</body>
+</html>

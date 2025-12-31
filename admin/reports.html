@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - AquaPure Admin</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F1F5F9;
+        }
+        
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .admin-logo {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-logo h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-logo p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+        
+        .admin-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        .admin-menu li {
+            margin: 0.25rem 0;
+        }
+        
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: #94A3B8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .admin-menu a.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: white;
+            border-left: 4px solid #3B82F6;
+        }
+        
+        .menu-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+            width: calc(100% - 280px);
+        }
+        
+        .admin-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-header h2 {
+            color: #0F172A;
+            font-size: 1.75rem;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .btn-logout {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-logout:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Reports Grid */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .report-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .report-title {
+            font-size: 1.25rem;
+            color: #0F172A;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .report-description {
+            color: #64748B;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .btn-generate {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Date Range Section */
+        .date-range-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .date-range-section h3 {
+            color: #0F172A;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .date-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        .date-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .date-group label {
+            color: #64748B;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .date-group input {
+            padding: 0.8rem;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            padding: 1.5rem;
+            border-radius: 16px;
+            color: white;
+        }
+        
+        .stat-card.green {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+        
+        .stat-card.orange {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+        }
+        
+        .stat-card.red {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        /* Report Preview */
+        .report-preview {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .report-preview h3 {
+            color: #0F172A;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .preview-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .preview-table th {
+            text-align: left;
+            padding: 1rem;
+            background: #F8FAFC;
+            color: #64748B;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        
+        .preview-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+            color: #0F172A;
+        }
+        
+        .preview-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .admin-main {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .date-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <h1>💧 AquaPure</h1>
+                <p>Admin Panel</p>
+            </div>
+            <ul class="admin-menu">
+                <li><a href="dashboard.html"><span class="menu-icon">📊</span> Dashboard</a></li>
+                <li><a href="reservations.html"><span class="menu-icon">📋</span> Reservations</a></li>
+                <li><a href="users.html"><span class="menu-icon">👥</span> Users</a></li>
+                <li><a href="products.html"><span class="menu-icon">💧</span> Products</a></li>
+                <li><a href="feedback.html"><span class="menu-icon">💬</span> Feedback</a></li>
+                <li><a href="reports.html" class="active"><span class="menu-icon">📈</span> Reports</a></li>
+                <li><a href="settings.html"><span class="menu-icon">⚙️</span> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <div class="admin-header">
+                <div>
+                    <h2>Reports & Analytics</h2>
+                    <p style="color: #64748B; margin-top: 0.25rem;">View business insights and generate reports</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="notification-container">
+                        <button onclick="toggleNotifications()" class="notification-btn">
+                            🔔
+                            <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
+                        </button>
+                        <div id="notificationDropdown" class="notification-dropdown" style="display: none;">
+                            <div class="notification-header">
+                                <h3>Notifications</h3>
+                                <button onclick="markAllAsRead()" class="mark-all-read">Mark all as read</button>
+                            </div>
+                            <div id="notificationList" class="notification-list">
+                                <p class="no-notifications">No notifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-user">
+                        <div class="admin-avatar">👤</div>
+                        <div>
+                            <div style="font-weight: 600;">Admin User</div>
+                            <div style="font-size: 0.85rem; color: #64748B;">Administrator</div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalRevenue">₱0</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-value" id="avgOrderValue">₱0</div>
+                    <div class="stat-label">Avg Order Value</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-value" id="pendingOrders">0</div>
+                    <div class="stat-label">Pending Orders</div>
+                </div>
+            </div>
+
+            <!-- Date Range Filter -->
+            <div class="date-range-section">
+                <h3>📅 Custom Date Range</h3>
+                <div class="date-inputs">
+                    <div class="date-group">
+                        <label>Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="date-group">
+                        <label>End Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <button class="btn-generate" onclick="filterByDate()">Apply Filter</button>
+                </div>
+            </div>
+
+            <!-- Report Types -->
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-icon">📊</div>
+                    <div class="report-title">Sales Report</div>
+                    <div class="report-description">Comprehensive sales data including revenue, orders, and trends over time.</div>
+                    <button class="btn-generate" onclick="generateReport('sales')">Generate Report</button>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-icon">👥</div>
+                    <div class="report-title">Customer Report</div>
+                    <div class="report-description">Detailed customer information, order history, and behavior analysis.</div>
+                    <button class="btn-generate" onclick="generateReport('customer')">Generate Report</button>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-icon">💧</div>
+                    <div class="report-title">Product Report</div>
+                    <div class="report-description">Product performance metrics, inventory levels, and popular items.</div>
+                    <button class="btn-generate" onclick="generateReport('product')">Generate Report</button>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-icon">💰</div>
+                    <div class="report-title">Payment Report</div>
+                    <div class="report-description">Payment method breakdown, transaction history, and revenue analysis.</div>
+                    <button class="btn-generate" onclick="generateReport('payment')">Generate Report</button>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-icon">🚚</div>
+                    <div class="report-title">Delivery Report</div>
+                    <div class="report-description">Delivery performance, service type distribution, and location analytics.</div>
+                    <button class="btn-generate" onclick="generateReport('delivery')">Generate Report</button>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-icon">📈</div>
+                    <div class="report-title">Growth Report</div>
+                    <div class="report-description">Business growth metrics, trends, and month-over-month comparisons.</div>
+                    <button class="btn-generate" onclick="generateReport('growth')">Generate Report</button>
+                </div>
+            </div>
+
+            <!-- Report Preview -->
+            <div class="report-preview" id="reportPreview" style="display: none;">
+                <h3>📄 Report Preview</h3>
+                <div id="reportContent"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Set default date range (last 30 days)
+        const today = new Date();
+        const thirtyDaysAgo = new Date(today);
+        thirtyDaysAgo.setDate(today.getDate() - 30);
+        
+        // Format dates as YYYY-MM-DD
+        function formatDateForInput(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        document.getElementById('startDate').value = formatDateForInput(thirtyDaysAgo);
+        document.getElementById('endDate').value = formatDateForInput(today);
+
+        // Load initial stats
+        loadStats();
+
+        async function loadStats() {
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                
+                const response = await fetch(`${basePath}/php/admin_reports.php?action=stats&start=${startDate}&end=${endDate}`);
+                const data = await response.json();
+                
+                console.log('Stats API Response:', data);
+                
+                if (data.success) {
+                    document.getElementById('totalRevenue').textContent = '₱' + parseFloat(data.totalRevenue || 0).toFixed(2);
+                    document.getElementById('totalOrders').textContent = data.totalOrders || 0;
+                    document.getElementById('avgOrderValue').textContent = '₱' + parseFloat(data.avgOrderValue || 0).toFixed(2);
+                    document.getElementById('pendingOrders').textContent = data.pendingOrders || 0;
+                } else {
+                    console.error('Failed to load stats:', data.message);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        function filterByDate() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (!startDate || !endDate) {
+                alert('Please select both start and end dates');
+                return;
+            }
+            
+            if (new Date(startDate) > new Date(endDate)) {
+                alert('Start date must be before end date');
+                return;
+            }
+            
+            loadStats();
+        }
+
+        async function generateReport(type) {
+            const reportPreview = document.getElementById('reportPreview');
+            const reportContent = document.getElementById('reportContent');
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                reportContent.innerHTML = '<p style="text-align: center; padding: 2rem;">Loading report...</p>';
+                reportPreview.style.display = 'block';
+                reportPreview.scrollIntoView({ behavior: 'smooth' });
+                
+                const response = await fetch(`${basePath}/php/admin_reports.php?action=${type}&start=${startDate}&end=${endDate}`);
+                const data = await response.json();
+                
+                if (!data.success) {
+                    reportContent.innerHTML = `<p style="text-align: center; color: #EF4444;">Error: ${data.message}</p>`;
+                    return;
+                }
+                
+                let content = '';
+                
+                switch(type) {
+                    case 'sales':
+                        if (!data.data || data.data.length === 0) {
+                            content = '<p style="text-align: center; color: #64748B;">No sales data available for the selected date range.</p>';
+                        } else {
+                            content = `
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Orders</th>
+                                            <th>Revenue</th>
+                                            <th>Avg Order</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.data.map(row => `
+                                            <tr>
+                                                <td>${formatDate(row.date)}</td>
+                                                <td>${row.orders}</td>
+                                                <td>₱${parseFloat(row.revenue).toFixed(2)}</td>
+                                                <td>₱${parseFloat(row.avg_order).toFixed(2)}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            `;
+                        }
+                        break;
+                        
+                    case 'customer':
+                        if (!data.data || data.data.length === 0) {
+                            content = '<p style="text-align: center; color: #64748B;">No customer data available.</p>';
+                        } else {
+                            content = `
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer Name</th>
+                                            <th>Email</th>
+                                            <th>Total Orders</th>
+                                            <th>Total Spent</th>
+                                            <th>Last Order</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.data.map(row => `
+                                            <tr>
+                                                <td>${row.full_name || 'N/A'}</td>
+                                                <td>${row.email || 'N/A'}</td>
+                                                <td>${row.total_orders}</td>
+                                                <td>₱${parseFloat(row.total_spent).toFixed(2)}</td>
+                                                <td>${row.last_order ? formatDate(row.last_order) : 'N/A'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            `;
+                        }
+                        break;
+                        
+                    case 'product':
+                        if (!data.data || data.data.length === 0) {
+                            content = '<p style="text-align: center; color: #64748B;">No product sales data available.</p>';
+                        } else {
+                            content = `
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Service Type</th>
+                                            <th>Quantity Sold</th>
+                                            <th>Revenue</th>
+                                            <th>Orders</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.data.map(row => `
+                                            <tr>
+                                                <td>${row.service_type || 'N/A'}</td>
+                                                <td>${row.total_quantity}</td>
+                                                <td>₱${parseFloat(row.revenue).toFixed(2)}</td>
+                                                <td>${row.orders}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            `;
+                        }
+                        break;
+                        
+                    case 'payment':
+                        if (!data.data || data.data.length === 0) {
+                            content = '<p style="text-align: center; color: #64748B;">No payment data available.</p>';
+                        } else {
+                            const total = data.data.reduce((sum, row) => sum + parseFloat(row.total_amount), 0);
+                            content = `
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Payment Method</th>
+                                            <th>Transactions</th>
+                                            <th>Total Amount</th>
+                                            <th>Percentage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.data.map(row => `
+                                            <tr>
+                                                <td>${row.payment_method || 'N/A'}</td>
+                                                <td>${row.transactions}</td>
+                                                <td>₱${parseFloat(row.total_amount).toFixed(2)}</td>
+                                                <td>${((parseFloat(row.total_amount) / total) * 100).toFixed(1)}%</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            `;
+                        }
+                        break;
+                        
+                    case 'delivery':
+                        if (!data.data || data.data.length === 0) {
+                            content = '<p style="text-align: center; color: #64748B;">No delivery data available.</p>';
+                        } else {
+                            content = `
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Service Type</th>
+                                            <th>Deliveries</th>
+                                            <th>Completed</th>
+                                            <th>Success Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.data.map(row => `
+                                            <tr>
+                                                <td>${row.service_type || 'N/A'}</td>
+                                                <td>${row.total_deliveries}</td>
+                                                <td>${row.completed}</td>
+                                                <td>${row.success_rate}%</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            `;
+                        }
+                        break;
+                        
+                    case 'growth':
+                        if (!data.data || data.data.length === 0) {
+                            content = '<p style="text-align: center; color: #64748B;">No growth data available.</p>';
+                        } else {
+                            content = `
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Month</th>
+                                            <th>Revenue</th>
+                                            <th>Orders</th>
+                                            <th>Growth</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${data.data.map((row, index) => {
+                                            const growth = index < data.data.length - 1 ? 
+                                                ((parseFloat(row.revenue) - parseFloat(data.data[index + 1].revenue)) / parseFloat(data.data[index + 1].revenue) * 100).toFixed(1) : 
+                                                '0.0';
+                                            return `
+                                                <tr>
+                                                    <td>${row.month}</td>
+                                                    <td>₱${parseFloat(row.revenue).toFixed(2)}</td>
+                                                    <td>${row.orders}</td>
+                                                    <td style="color: ${growth >= 0 ? '#10B981' : '#EF4444'};">${growth >= 0 ? '+' : ''}${growth}%</td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            `;
+                        }
+                        break;
+                }
+                
+                reportContent.innerHTML = content;
+            } catch (error) {
+                console.error('Error generating report:', error);
+                reportContent.innerHTML = '<p style="text-align: center; color: #EF4444;">Failed to generate report. Please try again.</p>';
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isAdmin');
+                localStorage.removeItem('adminId');
+                localStorage.removeItem('adminName');
+                localStorage.removeItem('adminEmail');
+                localStorage.removeItem('adminRole');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+    <script src="../js/api-helper.js"></script>`n    <script src="../js/admin-notifications.js"></script>
+</body>
+</html>

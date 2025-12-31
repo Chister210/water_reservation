@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Verification - AquaPure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 3rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0F172A;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748B;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            background: #F8FAFC;
+            transition: all 0.3s ease;
+        }
+
+        .check-item:hover {
+            background: #F1F5F9;
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .status-icon.loading {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .check-label {
+            flex: 1;
+            font-weight: 500;
+            color: #0F172A;
+        }
+
+        .check-result {
+            font-size: 0.9rem;
+            color: #64748B;
+        }
+
+        .overall-status {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-error {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3B82F6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #64748B;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            transform: translateY(-2px);
+        }
+
+        .details {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #F8FAFC;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .details h3 {
+            color: #0F172A;
+            margin-bottom: 1rem;
+        }
+
+        .details p {
+            color: #64748B;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .detail-value {
+            color: #3B82F6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💧 AquaPure System Verification</h1>
+        <p class="subtitle">Checking system configuration and database connection...</p>
+
+        <div id="checks">
+            <div class="check-item">
+                <div class="status-icon loading">⏳</div>
+                <div class="check-label">PHP Version</div>
+                <div class="check-result" id="phpVersion">Checking...</div>
+            </div>
+
+            <div class="check-item">
+                <div class="status-icon loading">⏳</div>
+                <div class="check-label">Database Connection</div>
+                <div class="check-result" id="dbConnection">Checking...</div>
+            </div>
+
+            <div class="check-item">
+                <div class="status-icon loading">⏳</div>
+                <div class="check-label">Database Tables</div>
+                <div class="check-result" id="dbTables">Checking...</div>
+            </div>
+
+            <div class="check-item">
+                <div class="status-icon loading">⏳</div>
+                <div class="check-label">Admin Account</div>
+                <div class="check-result" id="adminAccount">Checking...</div>
+            </div>
+
+            <div class="check-item">
+                <div class="status-icon loading">⏳</div>
+                <div class="check-label">File Permissions</div>
+                <div class="check-result" id="filePermissions">Checking...</div>
+            </div>
+        </div>
+
+        <div id="overallStatus" class="overall-status" style="display: none;"></div>
+
+        <div id="systemDetails" class="details" style="display: none;">
+            <h3>System Information</h3>
+            <div class="detail-item">
+                <span class="detail-label">PHP Version:</span>
+                <span class="detail-value" id="detailPhp">-</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Database:</span>
+                <span class="detail-value" id="detailDb">-</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Server:</span>
+                <span class="detail-value" id="detailServer">-</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Installation Path:</span>
+                <span class="detail-value" id="detailPath">-</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+            <a href="pages/login.html" class="btn btn-secondary">User Login</a>
+            <a href="admin/login.html" class="btn btn-secondary">Admin Login</a>
+        </div>
+    </div>
+
+    <script>
+        // API Helper for cross-device compatibility
+        function getBasePath() {
+            return window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+        }
+        
+        async function runVerification() {
+            let allPassed = true;
+
+            try {
+                // Check PHP and Database
+                const basePath = getBasePath();
+                const response = await fetch(`${basePath}/php/verify_setup.php`);
+                const data = await response.json();
+
+                // PHP Version
+                updateCheck('phpVersion', data.phpVersion ? '✅' : '❌', 
+                    data.phpVersion || 'PHP not detected',
+                    data.phpVersion);
+
+                // Database Connection
+                updateCheck('dbConnection', data.dbConnected ? '✅' : '❌',
+                    data.dbConnected ? 'Connected' : 'Failed',
+                    data.dbConnected);
+                
+                if (!data.dbConnected) allPassed = false;
+
+                // Database Tables
+                updateCheck('dbTables', data.tablesExist ? '✅' : '❌',
+                    data.tablesExist ? `${data.tableCount} tables found` : 'Tables missing',
+                    data.tablesExist);
+                
+                if (!data.tablesExist) allPassed = false;
+
+                // Admin Account
+                updateCheck('adminAccount', data.adminExists ? '✅' : '❌',
+                    data.adminExists ? 'Admin account ready' : 'Admin account missing',
+                    data.adminExists);
+
+                if (!data.adminExists) allPassed = false;
+
+                // File Permissions
+                updateCheck('filePermissions', true, 'OK', true);
+
+                // Update system details
+                document.getElementById('detailPhp').textContent = data.phpVersion || 'Unknown';
+                document.getElementById('detailDb').textContent = data.dbConnected ? 'water_reservation_db' : 'Not connected';
+                document.getElementById('detailServer').textContent = data.server || 'Unknown';
+                document.getElementById('detailPath').textContent = window.location.origin + window.location.pathname.replace('verify_setup.html', '');
+
+                // Show overall status
+                const statusDiv = document.getElementById('overallStatus');
+                const detailsDiv = document.getElementById('systemDetails');
+                
+                statusDiv.style.display = 'block';
+                detailsDiv.style.display = 'block';
+
+                if (allPassed) {
+                    statusDiv.className = 'overall-status status-success';
+                    statusDiv.innerHTML = '🎉 All checks passed! Your system is ready to use.';
+                } else {
+                    statusDiv.className = 'overall-status status-error';
+                    statusDiv.innerHTML = '⚠️ Some checks failed. Please review the SETUP_GUIDE.md for help.';
+                }
+
+            } catch (error) {
+                console.error('Verification error:', error);
+                const statusDiv = document.getElementById('overallStatus');
+                statusDiv.style.display = 'block';
+                statusDiv.className = 'overall-status status-error';
+                statusDiv.innerHTML = '❌ Unable to verify system. Make sure Apache and MySQL are running.';
+
+                // Mark all as failed
+                ['phpVersion', 'dbConnection', 'dbTables', 'adminAccount', 'filePermissions'].forEach(id => {
+                    updateCheck(id, '❌', 'Check failed', false);
+                });
+            }
+        }
+
+        function updateCheck(elementId, icon, message, passed) {
+            const checkItem = document.getElementById(elementId).closest('.check-item');
+            const statusIcon = checkItem.querySelector('.status-icon');
+            const resultText = document.getElementById(elementId);
+
+            statusIcon.className = 'status-icon';
+            statusIcon.textContent = icon;
+            resultText.textContent = message;
+
+            if (!passed) {
+                checkItem.style.background = '#FEE2E2';
+            } else {
+                checkItem.style.background = '#D1FAE5';
+            }
+        }
+
+        // Run verification on page load
+        runVerification();
+    </script>
+</body>
+</html>

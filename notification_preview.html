@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System Preview</title>
+    <link rel="stylesheet" href="css/notifications.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .preview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .demo-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #F8FAFC;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .notification-examples {
+            display: grid;
+            gap: 1rem;
+        }
+        .code-snippet {
+            background: #1E293B;
+            color: #F1F5F9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <h1>🔔 Notification System Preview</h1>
+
+        <!-- User Notifications Section -->
+        <div class="demo-section">
+            <h2>👤 User Notifications</h2>
+            <p style="color: #64748B; margin-bottom: 2rem;">Users receive notifications when admins update their reservation status</p>
+
+            <div class="demo-header">
+                <div>
+                    <strong>My Dashboard</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="notification-container">
+                        <button class="notification-btn" style="position: relative;">
+                            🔔
+                            <span class="notification-badge" style="display: flex;">3</span>
+                        </button>
+                    </div>
+                    <button style="padding: 0.5rem 1rem; border: none; background: #3B82F6; color: white; border-radius: 6px; cursor: pointer;">Logout</button>
+                </div>
+            </div>
+
+            <div class="notification-examples">
+                <div class="notification-item unread">
+                    <div class="notification-title">Reservation Status Updated</div>
+                    <div class="notification-message">Your reservation ORD123 has been updated to: confirmed</div>
+                    <div class="notification-time">2 minutes ago</div>
+                </div>
+
+                <div class="notification-item unread">
+                    <div class="notification-title">Reservation Status Updated</div>
+                    <div class="notification-message">Your reservation ORD122 has been updated to: completed</div>
+                    <div class="notification-time">1 hour ago</div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-title">Reservation Status Updated</div>
+                    <div class="notification-message">Your reservation ORD121 has been updated to: confirmed</div>
+                    <div class="notification-time">2 days ago</div>
+                </div>
+            </div>
+
+            <div class="code-snippet">
+// User Notification Trigger<br>
+Admin clicks "Confirm" or "Done" button<br>
+     ↓<br>
+php/admin_reservations.php updates status<br>
+     ↓<br>
+Creates notification: "Your reservation ORD123 has been updated to: confirmed"<br>
+     ↓<br>
+User sees badge on bell icon<br>
+            </div>
+        </div>
+
+        <!-- Admin Notifications Section -->
+        <div class="demo-section">
+            <h2>👨‍💼 Admin Notifications</h2>
+            <p style="color: #64748B; margin-bottom: 2rem;">Admins receive notifications when users create new reservations</p>
+
+            <div class="demo-header">
+                <div>
+                    <strong>Admin Dashboard</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="notification-container">
+                        <button class="notification-btn" style="position: relative;">
+                            🔔
+                            <span class="notification-badge" style="display: flex;">5</span>
+                        </button>
+                    </div>
+                    <button style="padding: 0.5rem 1rem; border: none; background: #3B82F6; color: white; border-radius: 6px; cursor: pointer;">Logout</button>
+                </div>
+            </div>
+
+            <div class="notification-examples">
+                <div class="notification-item unread">
+                    <div class="notification-title">New Reservation</div>
+                    <div class="notification-message">New reservation ORD125 from John Doe. Service: 5 Gallon Refill, Quantity: 2</div>
+                    <div class="notification-time">Just now</div>
+                </div>
+
+                <div class="notification-item unread">
+                    <div class="notification-title">New Reservation</div>
+                    <div class="notification-message">New reservation ORD124 from Jane Smith. Service: Gallon Bottle, Quantity: 10</div>
+                    <div class="notification-time">5 minutes ago</div>
+                </div>
+
+                <div class="notification-item">
+                    <div class="notification-title">New Reservation</div>
+                    <div class="notification-message">New reservation ORD123 from Mike Johnson. Service: 5 Gallon Refill, Quantity: 3</div>
+                    <div class="notification-time">1 hour ago</div>
+                </div>
+            </div>
+
+            <div class="code-snippet">
+// Admin Notification Trigger<br>
+User submits reservation form<br>
+     ↓<br>
+php/reservations.php creates reservation<br>
+     ↓<br>
+Creates notification: "New reservation ORD125 from John Doe. Service: 5 Gallon..."<br>
+     ↓<br>
+Admin sees badge on bell icon<br>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="demo-section">
+            <h2>✨ Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Bell Icon</h3>
+                    <p>Always visible in header</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔴</div>
+                    <h3>Badge Count</h3>
+                    <p>Shows unread count</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Auto-Refresh</h3>
+                    <p>Updates every 30 sec</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Mark as Read</h3>
+                    <p>Click to dismiss</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Visual Feedback</h3>
+                    <p>Blue for unread</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Timestamps</h3>
+                    <p>Relative time display</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Setup Instructions -->
+        <div class="demo-section">
+            <h2>🚀 Getting Started</h2>
+            <ol style="line-height: 2; font-size: 1.1rem;">
+                <li>Run <code style="background: #F1F5F9; padding: 0.2rem 0.5rem; border-radius: 4px;">setup_notifications.php</code> to create database table</li>
+                <li>Login as a user and create a reservation</li>
+                <li>Login as admin and see the notification</li>
+                <li>Update reservation status and check user notifications</li>
+                <li>Click notifications to mark them as read</li>
+            </ol>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="setup_notifications.php" style="display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                    Setup Database Now →
+                </a>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="demo-section">
+            <h2>🛠️ Technology Stack</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div style="padding: 1rem; background: #F8FAFC; border-radius: 8px; text-align: center;">
+                    <strong>Frontend</strong><br>
+                    HTML5 + CSS3<br>
+                    JavaScript ES6+
+                </div>
+                <div style="padding: 1rem; background: #F8FAFC; border-radius: 8px; text-align: center;">
+                    <strong>Backend</strong><br>
+                    PHP 7+<br>
+                    REST API
+                </div>
+                <div style="padding: 1rem; background: #F8FAFC; border-radius: 8px; text-align: center;">
+                    <strong>Database</strong><br>
+                    MySQL<br>
+                    Foreign Keys
+                </div>
+                <div style="padding: 1rem; background: #F8FAFC; border-radius: 8px; text-align: center;">
+                    <strong>Refresh</strong><br>
+                    Auto-update<br>
+                    30 second interval
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

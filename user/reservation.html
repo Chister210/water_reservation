@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Reservation - AquaPure</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>💧 AquaPure</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="reservation.html">Make Reservation</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Reservation Form Section -->
+    <section class="reservation" style="min-height: calc(100vh - 80px); display: flex; align-items: center; background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 50%, #F0F9FF 100%); padding: 3rem 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 class="section-title" style="background: linear-gradient(135deg, #3B82F6, #1D4ED8); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">Make a Reservation</h2>
+                <p style="color: #64748B; font-size: 1.1rem;">Fill in the details below to place your water order</p>
+            </div>
+            <form class="reservation-form" id="reservationForm" onsubmit="handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="09XX XXX XXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter your complete address" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service">Service Type</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="refill">Walk-in Refilling - ₱20/gallon</option>
+                            <option value="delivery">Home Delivery - ₱20/gallon + ₱50 delivery</option>
+                            <option value="express">Express Service - ₱20/gallon + ₱100 (within 2 hours)</option>
+                            <option value="subscription">Subscription Plan - ₱400/month (20 gallons)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Number of Gallons</label>
+                        <input type="number" id="quantity" name="quantity" min="1" max="50" value="5" required>
+                    </div>
+                </div>
+
+                <!-- Service Details Section -->
+                <div id="serviceDetails" style="display: none; margin-top: 1rem; margin-bottom: 1.5rem;">
+                    <!-- Express Service Details -->
+                    <div id="expressDetails" class="service-details-section" style="display: none;">
+                        <div style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; color: white;">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                <span style="font-size: 2rem;">⚡</span>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 1.2rem;">Express Service - Priority Delivery</h4>
+                                    <p style="margin: 0.25rem 0 0 0; opacity: 0.9; font-size: 0.9rem;">Fast delivery within 2 hours of order confirmation</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: #FFFBEB; padding: 1.5rem; border-radius: 12px; border: 2px solid #FCD34D;">
+                            <h5 style="margin: 0 0 1rem 0; color: #92400E; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <span>✨</span> Express Service Benefits:
+                            </h5>
+                            <ul style="margin: 0; padding-left: 1.25rem; color: #B45309; line-height: 1.8;">
+                                <li><strong>Priority Processing:</strong> Your order jumps to the front of the queue</li>
+                                <li><strong>2-Hour Delivery:</strong> Guaranteed delivery within 2 hours from order confirmation</li>
+                                <li><strong>Real-time Tracking:</strong> Get SMS updates on your delivery status</li>
+                                <li><strong>Dedicated Hotline:</strong> Direct contact with our express team</li>
+                                <li><strong>Flexible Schedule:</strong> Available 7 days a week, 8 AM - 6 PM</li>
+                            </ul>
+                            <div style="margin-top: 1rem; padding: 1rem; background: white; border-radius: 8px; border-left: 4px solid #F59E0B;">
+                                <p style="margin: 0; color: #92400E; font-weight: 600; font-size: 0.9rem;">
+                                    📞 Express Hotline: <span style="color: #F59E0B; font-size: 1.1rem;">0917-EXPRESS (377-7377)</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscription Plan Details -->
+                    <div id="subscriptionDetails" class="service-details-section" style="display: none;">
+                        <div style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; color: white;">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                <span style="font-size: 2rem;">⭐</span>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 1.2rem;">Monthly Subscription Plan</h4>
+                                    <p style="margin: 0.25rem 0 0 0; opacity: 0.9; font-size: 0.9rem;">Save more with our convenient monthly subscription</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="subscriptionType">Select Plan <span style="color: #EF4444;">*</span></label>
+                            <select id="subscriptionType" name="subscriptionType" style="background: white;">
+                                <option value="">Choose your subscription plan</option>
+                                <option value="basic">Basic Plan - 20 gallons/month - ₱400</option>
+                                <option value="standard">Standard Plan - 40 gallons/month - ₱750 (Save ₱50)</option>
+                                <option value="premium">Premium Plan - 60 gallons/month - ₱1,100 (Save ₱100)</option>
+                                <option value="family">Family Plan - 80 gallons/month - ₱1,400 (Save ₱200)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="deliverySchedule">Delivery Schedule <span style="color: #EF4444;">*</span></label>
+                            <select id="deliverySchedule" name="deliverySchedule" style="background: white;">
+                                <option value="">Choose delivery frequency</option>
+                                <option value="weekly">Weekly Delivery (Every Monday)</option>
+                                <option value="biweekly">Bi-weekly Delivery (1st & 15th of month)</option>
+                                <option value="monthly">Monthly Delivery (1st of month)</option>
+                                <option value="flexible">Flexible (Call when needed)</option>
+                            </select>
+                        </div>
+
+                        <div style="background: #F5F3FF; padding: 1.5rem; border-radius: 12px; border: 2px solid #C4B5FD;">
+                            <h5 style="margin: 0 0 1rem 0; color: #5B21B6; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <span>🎁</span> Subscription Benefits:
+                            </h5>
+                            <ul style="margin: 0; padding-left: 1.25rem; color: #6D28D9; line-height: 1.8;">
+                                <li><strong>Best Value:</strong> Save up to ₱200 per month with family plan</li>
+                                <li><strong>No Delivery Fee:</strong> Free delivery for all subscription orders</li>
+                                <li><strong>Priority Scheduling:</strong> Choose your preferred delivery day</li>
+                                <li><strong>Rollover Gallons:</strong> Unused gallons carry over to next month</li>
+                                <li><strong>Exclusive Discounts:</strong> 10% off on additional orders</li>
+                                <li><strong>Cancel Anytime:</strong> No lock-in period or cancellation fees</li>
+                                <li><strong>Quality Guarantee:</strong> 100% satisfaction or money-back guarantee</li>
+                            </ul>
+                            <div style="margin-top: 1rem; padding: 1rem; background: white; border-radius: 8px; border-left: 4px solid #8B5CF6;">
+                                <p style="margin: 0 0 0.5rem 0; color: #5B21B6; font-weight: 600;">💳 Payment Options:</p>
+                                <p style="margin: 0; color: #6D28D9; font-size: 0.9rem;">Auto-debit monthly or pay in advance for 3 months and get 1 extra delivery FREE!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time</label>
+                    <select id="time" name="time" required>
+                        <option value="">Select time slot</option>
+                        <option value="8-10">8:00 AM - 10:00 AM</option>
+                        <option value="10-12">10:00 AM - 12:00 PM</option>
+                        <option value="12-2">12:00 PM - 2:00 PM</option>
+                        <option value="2-4">2:00 PM - 4:00 PM</option>
+                        <option value="4-6">4:00 PM - 6:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Special Instructions (Optional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Any special instructions for your delivery?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-methods">
+                        <div class="payment-option">
+                            <input type="radio" id="gcash" name="payment" value="gcash" required>
+                            <label for="gcash" class="payment-label">
+                                <img src="../images/gcash logo.png" alt="GCash" class="payment-logo">
+                                <span>GCash</span>
+                            </label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="paymaya" name="payment" value="paymaya" required>
+                            <label for="paymaya" class="payment-label">
+                                <img src="../images/paymaya logo.png" alt="PayMaya" class="payment-logo">
+                                <span>PayMaya</span>
+                            </label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" id="cod" name="payment" value="cod" required>
+                            <label for="cod" class="payment-label">
+                                <span class="cod-icon">💵</span>
+                                <span>Cash on Delivery</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Payment Details -->
+                <div id="paymentDetails" style="display: none; margin-top: 1.5rem;">
+                    <!-- GCash Details -->
+                    <div id="gcashDetails" class="payment-details-section" style="display: none;">
+                        <div style="background: linear-gradient(135deg, #007DFF 0%, #0062CC 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; color: white;">
+                            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem;">📱 GCash Payment Instructions</h4>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.95rem;">Send payment to the GCash number below</p>
+                        </div>
+                        <div style="background: #F8FAFC; padding: 1.5rem; border-radius: 12px; border: 2px solid #E2E8F0; margin-bottom: 1rem;">
+                            <div style="text-align: center; margin-bottom: 1rem;">
+                                <p style="margin: 0 0 0.5rem 0; color: #64748B; font-size: 0.9rem;">GCash Account Number</p>
+                                <p style="margin: 0; font-size: 1.5rem; font-weight: 700; color: #0F172A; letter-spacing: 1px;">0917 123 4567</p>
+                                <p style="margin: 0.5rem 0 0 0; color: #64748B; font-size: 0.9rem;">Account Name: AquaPure Station</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="gcashNumber">Your GCash Number <span style="color: #EF4444;">*</span></label>
+                            <input type="tel" id="gcashNumber" name="gcashNumber" placeholder="09XX XXX XXXX" pattern="[0-9]{11}" maxlength="11">
+                            <small style="color: #64748B; font-size: 0.85rem; display: block; margin-top: 0.5rem;">Enter your 11-digit GCash mobile number</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="gcashReference">Reference Number <span style="color: #EF4444;">*</span></label>
+                            <input type="text" id="gcashReference" name="gcashReference" placeholder="Enter GCash reference number" maxlength="13">
+                            <small style="color: #64748B; font-size: 0.85rem; display: block; margin-top: 0.5rem;">13-digit reference number from your GCash transaction</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="gcashScreenshot">Payment Screenshot <span style="color: #64748B; font-size: 0.85rem;">(Optional)</span></label>
+                            <input type="file" id="gcashScreenshot" name="gcashScreenshot" accept="image/*" style="padding: 0.75rem; background: white;">
+                            <small style="color: #64748B; font-size: 0.85rem; display: block; margin-top: 0.5rem;">Upload screenshot of your payment confirmation</small>
+                        </div>
+                    </div>
+
+                    <!-- PayMaya Details -->
+                    <div id="paymayaDetails" class="payment-details-section" style="display: none;">
+                        <div style="background: linear-gradient(135deg, #00D632 0%, #00A827 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; color: white;">
+                            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem;">💳 PayMaya Payment Instructions</h4>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.95rem;">Send payment to the PayMaya account below</p>
+                        </div>
+                        <div style="background: #F8FAFC; padding: 1.5rem; border-radius: 12px; border: 2px solid #E2E8F0; margin-bottom: 1rem;">
+                            <div style="text-align: center; margin-bottom: 1rem;">
+                                <p style="margin: 0 0 0.5rem 0; color: #64748B; font-size: 0.9rem;">PayMaya Account Number</p>
+                                <p style="margin: 0; font-size: 1.5rem; font-weight: 700; color: #0F172A; letter-spacing: 1px;">0918 987 6543</p>
+                                <p style="margin: 0.5rem 0 0 0; color: #64748B; font-size: 0.9rem;">Account Name: AquaPure Station</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymayaNumber">Your PayMaya Number <span style="color: #EF4444;">*</span></label>
+                            <input type="tel" id="paymayaNumber" name="paymayaNumber" placeholder="09XX XXX XXXX" pattern="[0-9]{11}" maxlength="11">
+                            <small style="color: #64748B; font-size: 0.85rem; display: block; margin-top: 0.5rem;">Enter your 11-digit PayMaya mobile number</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymayaReference">Transaction ID <span style="color: #EF4444;">*</span></label>
+                            <input type="text" id="paymayaReference" name="paymayaReference" placeholder="Enter PayMaya transaction ID">
+                            <small style="color: #64748B; font-size: 0.85rem; display: block; margin-top: 0.5rem;">Transaction ID from your PayMaya payment confirmation</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymayaScreenshot">Payment Screenshot <span style="color: #64748B; font-size: 0.85rem;">(Optional)</span></label>
+                            <input type="file" id="paymayaScreenshot" name="paymayaScreenshot" accept="image/*" style="padding: 0.75rem; background: white;">
+                            <small style="color: #64748B; font-size: 0.85rem; display: block; margin-top: 0.5rem;">Upload screenshot of your payment confirmation</small>
+                        </div>
+                    </div>
+
+                    <!-- COD Details -->
+                    <div id="codDetails" class="payment-details-section" style="display: none;">
+                        <div style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; color: white;">
+                            <h4 style="margin: 0 0 0.5rem 0; font-size: 1.2rem;">💵 Cash on Delivery</h4>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.95rem;">Pay when your order is delivered</p>
+                        </div>
+                        <div style="background: #ECFDF5; padding: 1.5rem; border-radius: 12px; border: 2px solid #A7F3D0;">
+                            <div style="display: flex; gap: 1rem; align-items: start;">
+                                <div style="font-size: 2rem;">ℹ️</div>
+                                <div>
+                                    <h5 style="margin: 0 0 0.5rem 0; color: #065F46; font-size: 1rem;">Important Reminders:</h5>
+                                    <ul style="margin: 0; padding-left: 1.25rem; color: #047857; line-height: 1.8;">
+                                        <li>Please prepare exact amount for faster transaction</li>
+                                        <li>Our delivery personnel will provide official receipt</li>
+                                        <li>Inspect the gallons before payment</li>
+                                        <li>Additional delivery fee may apply for distant locations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="totalAmount" style="background: #F0F9FF; padding: 1.5rem; border-radius: 12px; border: 2px solid #0EA5E9;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 1.1rem; font-weight: 600; color: #0F172A;">Total Amount:</span>
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #0EA5E9;">₱<span id="totalPrice">100</span></span>
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #64748B;">
+                        <span id="priceBreakdown">5 gallons × ₱20 = ₱100</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Reservation</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 AquaPure Refilling Station. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            alert('Please login first to make a reservation');
+            window.location.href = '../pages/login.html';
+        }
+
+        // Calculate price
+        const serviceSelect = document.getElementById('service');
+        const quantityInput = document.getElementById('quantity');
+        const totalPriceElement = document.getElementById('totalPrice');
+        const priceBreakdownElement = document.getElementById('priceBreakdown');
+        const serviceDetailsContainer = document.getElementById('serviceDetails');
+        const expressDetails = document.getElementById('expressDetails');
+        const subscriptionDetails = document.getElementById('subscriptionDetails');
+        const subscriptionTypeSelect = document.getElementById('subscriptionType');
+        const deliveryScheduleSelect = document.getElementById('deliverySchedule');
+
+        // Handle service type selection
+        serviceSelect.addEventListener('change', function() {
+            // Hide all service details first
+            expressDetails.style.display = 'none';
+            subscriptionDetails.style.display = 'none';
+            
+            // Clear required attributes
+            subscriptionTypeSelect.removeAttribute('required');
+            deliveryScheduleSelect.removeAttribute('required');
+            
+            // Show relevant service details
+            if (this.value === 'express') {
+                serviceDetailsContainer.style.display = 'block';
+                expressDetails.style.display = 'block';
+                expressDetails.style.animation = 'fadeInUp 0.4s ease-out';
+            } else if (this.value === 'subscription') {
+                serviceDetailsContainer.style.display = 'block';
+                subscriptionDetails.style.display = 'block';
+                subscriptionDetails.style.animation = 'fadeInUp 0.4s ease-out';
+                subscriptionTypeSelect.setAttribute('required', 'required');
+                deliveryScheduleSelect.setAttribute('required', 'required');
+                // Set quantity to 20 for basic plan by default
+                quantityInput.value = 20;
+                quantityInput.disabled = true;
+            } else {
+                serviceDetailsContainer.style.display = 'none';
+                quantityInput.disabled = false;
+            }
+            
+            calculatePrice();
+        });
+
+        // Handle subscription plan selection
+        subscriptionTypeSelect.addEventListener('change', function() {
+            const plan = this.value;
+            switch(plan) {
+                case 'basic':
+                    quantityInput.value = 20;
+                    break;
+                case 'standard':
+                    quantityInput.value = 40;
+                    break;
+                case 'premium':
+                    quantityInput.value = 60;
+                    break;
+                case 'family':
+                    quantityInput.value = 80;
+                    break;
+            }
+            calculatePrice();
+        });
+
+        function calculatePrice() {
+            const service = serviceSelect.value;
+            const quantity = parseInt(quantityInput.value) || 0;
+            
+            let basePrice = 0;
+            let deliveryFee = 0;
+            let breakdown = '';
+            
+            switch(service) {
+                case 'refill':
+                    basePrice = quantity * 20;
+                    breakdown = `${quantity} gallons × ₱20 = ₱${basePrice}`;
+                    break;
+                case 'delivery':
+                    basePrice = quantity * 20;
+                    deliveryFee = 50;
+                    breakdown = `${quantity} gallons × ₱20 = ₱${basePrice} + ₱${deliveryFee} delivery fee`;
+                    break;
+                case 'express':
+                    basePrice = quantity * 20;
+                    deliveryFee = 100;
+                    breakdown = `${quantity} gallons × ₱20 = ₱${basePrice} + ₱${deliveryFee} express fee`;
+                    break;
+                case 'subscription':
+                    const subscriptionType = subscriptionTypeSelect.value;
+                    switch(subscriptionType) {
+                        case 'basic':
+                            basePrice = 400;
+                            breakdown = 'Basic Plan: 20 gallons/month';
+                            break;
+                        case 'standard':
+                            basePrice = 750;
+                            breakdown = 'Standard Plan: 40 gallons/month (Save ₱50)';
+                            break;
+                        case 'premium':
+                            basePrice = 1100;
+                            breakdown = 'Premium Plan: 60 gallons/month (Save ₱100)';
+                            break;
+                        case 'family':
+                            basePrice = 1400;
+                            breakdown = 'Family Plan: 80 gallons/month (Save ₱200)';
+                            break;
+                        default:
+                            basePrice = 400;
+                            breakdown = 'Monthly subscription plan - Select a plan above';
+                    }
+                    break;
+                default:
+                    breakdown = 'Select a service to see price';
+            }
+            
+            const total = basePrice + deliveryFee;
+            
+            totalPriceElement.textContent = total > 0 ? total : '0';
+            priceBreakdownElement.textContent = breakdown;
+        }
+
+        serviceSelect.addEventListener('change', calculatePrice);
+        quantityInput.addEventListener('input', calculatePrice);
+        calculatePrice();
+
+        // Handle payment method selection
+        const paymentRadios = document.querySelectorAll('input[name="payment"]');
+        const paymentDetailsContainer = document.getElementById('paymentDetails');
+        const gcashDetails = document.getElementById('gcashDetails');
+        const paymayaDetails = document.getElementById('paymayaDetails');
+        const codDetails = document.getElementById('codDetails');
+
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Hide all payment details first
+                gcashDetails.style.display = 'none';
+                paymayaDetails.style.display = 'none';
+                codDetails.style.display = 'none';
+                
+                // Clear required attributes from all payment-specific fields
+                document.querySelectorAll('.payment-details-section input[required]').forEach(input => {
+                    input.removeAttribute('required');
+                });
+                
+                // Show the selected payment details with animation
+                paymentDetailsContainer.style.display = 'block';
+                paymentDetailsContainer.style.animation = 'slideInFromLeft 0.4s ease-out';
+                
+                if (this.value === 'gcash') {
+                    gcashDetails.style.display = 'block';
+                    document.getElementById('gcashNumber').setAttribute('required', 'required');
+                    document.getElementById('gcashReference').setAttribute('required', 'required');
+                } else if (this.value === 'paymaya') {
+                    paymayaDetails.style.display = 'block';
+                    document.getElementById('paymayaNumber').setAttribute('required', 'required');
+                    document.getElementById('paymayaReference').setAttribute('required', 'required');
+                } else if (this.value === 'cod') {
+                    codDetails.style.display = 'block';
+                }
+            });
+        });
+
+        // Handle form submission
+        async function handleReservation(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            const userId = localStorage.getItem('userId');
+            if (!userId) {
+                alert('Session expired. Please login again.');
+                window.location.href = '../pages/login.html';
+                return;
+            }
+            
+            const totalAmount = document.getElementById('totalPrice').textContent;
+            
+            // Gather payment details based on selected method
+            let paymentDetails = {};
+            if (data.payment === 'gcash') {
+                paymentDetails = {
+                    gcashNumber: data.gcashNumber,
+                    gcashReference: data.gcashReference
+                };
+            } else if (data.payment === 'paymaya') {
+                paymentDetails = {
+                    paymayaNumber: data.paymayaNumber,
+                    paymayaReference: data.paymayaReference
+                };
+            }
+
+            // Gather service-specific details
+            let serviceDetails = {};
+            if (data.service === 'subscription') {
+                serviceDetails = {
+                    subscriptionType: data.subscriptionType,
+                    deliverySchedule: data.deliverySchedule
+                };
+            }
+            
+            try {
+                const basePath = window.location.pathname.includes('/water_reservation/') ? '/water_reservation' : '';
+                const response = await fetch(`${basePath}/php/reservations.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        fullName: data.fullname,
+                        phone: data.phone,
+                        email: data.email,
+                        address: data.address,
+                        service: data.service,
+                        quantity: data.quantity,
+                        date: data.date,
+                        time: data.time,
+                        payment: data.payment,
+                        paymentDetails: paymentDetails,
+                        serviceDetails: serviceDetails,
+                        totalAmount: totalAmount,
+                        notes: data.notes || ''
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Reservation submitted successfully! Order ID: ' + result.reservation.orderId);
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Error: ' + (result.message || 'Failed to submit reservation'));
+                }
+            } catch (error) {
+                console.error('Reservation error:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = '../index.html';
+            }
+        }
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+    <script src="../js/api-helper.js"></script>`n    <script src="../js/notifications.js"></script>
+</body>
+</html>
